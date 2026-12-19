@@ -1,0 +1,36 @@
+{% extends "auth_base.html" %}
+{% block title %}登录{% endblock %}
+{% block auth_content %}
+<div class="auth-card-head">
+  <p class="eyebrow">欢迎回来</p>
+  <h2>登录 LabFlow</h2>
+  <p>使用学生账号提交申请，或使用管理员账号处理审批与库存。</p>
+</div>
+<form id="login-form" class="form-stack" data-auth-form="login" novalidate>
+  <label class="field">
+    <span>用户名</span>
+    <input id="login-username" name="username" type="text" autocomplete="username" maxlength="50" placeholder="请输入用户名" required autofocus>
+  </label>
+  <label class="field">
+    <span>密码</span>
+    <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="请输入密码" required>
+  </label>
+  <p id="auth-message" class="form-message" role="alert" aria-live="polite"></p>
+  <button id="auth-submit" class="btn btn-primary btn-block" type="submit">登 录</button>
+</form>
+<div class="auth-switch">还没有账号？<a href="/register">注册学生账号</a></div>
+<div class="demo-box">
+  <div class="demo-title"><span>演示账号</span><small>点击即可填入，仅用于本地演示</small></div>
+  <div class="demo-grid">
+    <button type="button" class="demo-account" data-demo-username="admin" data-demo-password="Admin@12345">
+      <span class="avatar avatar-admin">管</span><span><strong>管理员</strong><small>admin</small></span>
+    </button>
+    <button type="button" class="demo-account" data-demo-username="student01" data-demo-password="Student@123">
+      <span class="avatar">学</span><span><strong>学生一</strong><small>student01</small></span>
+    </button>
+    <button type="button" class="demo-account" data-demo-username="student02" data-demo-password="Student@123">
+      <span class="avatar avatar-warm">学</span><span><strong>学生二</strong><small>student02</small></span>
+    </button>
+  </div>
+</div>
+{% endblock %}

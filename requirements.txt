@@ -1,0 +1,10 @@
+# LabFlow V1.0 已在本机 Python 3.11.9 下验证的直接依赖
+fastapi==0.168.1
+uvicorn==0.57.0
+SQLAlchemy==2.1.10
+pydantic==2.14.4
+python-multipart==0.0.34
+Jinja2==3.1.6
+itsdangerous==2.1.2
+pytest==9.2.0
+httpx==0.29.0

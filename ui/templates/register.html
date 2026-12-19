@@ -1,0 +1,33 @@
+{% extends "auth_base.html" %}
+{% block title %}注册学生账号{% endblock %}
+{% block auth_content %}
+<div class="auth-card-head">
+  <p class="eyebrow">新用户注册</p>
+  <h2>创建学生账号</h2>
+  <p>注册后的账号固定为普通用户，管理员账号由系统初始化脚本创建。</p>
+</div>
+<form id="register-form" class="form-stack" data-auth-form="register" novalidate>
+  <label class="field">
+    <span>用户名 <small>3—50 个字符，不含空格</small></span>
+    <input id="register-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="50" placeholder="例如：student03" required autofocus>
+  </label>
+  <label class="field">
+    <span>姓名或显示名</span>
+    <input id="register-fullname" name="full_name" type="text" autocomplete="name" maxlength="80" placeholder="仅填写虚构演示姓名" required>
+  </label>
+  <div class="field-row">
+    <label class="field">
+      <span>密码 <small>至少 8 位</small></span>
+      <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="设置登录密码" required>
+    </label>
+    <label class="field">
+      <span>确认密码</span>
+      <input id="register-confirm" name="confirm_password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="再次输入密码" required>
+    </label>
+  </div>
+  <p id="auth-message" class="form-message" role="alert" aria-live="polite"></p>
+  <button id="auth-submit" class="btn btn-primary btn-block" type="submit">注 册</button>
+</form>
+<div class="auth-switch">已有账号？<a href="/login">返回登录</a></div>
+<p class="privacy-note">请勿填写真实同学姓名、学号、手机号等个人信息；本系统数据仅用于课程演示。</p>
+{% endblock %}

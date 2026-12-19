@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% block title %}工作台{% endblock %}
+{% block body_class %}app-page{% endblock %}
+{% block content %}
+<div class="app-shell" data-role="{{ user.role }}" data-user-id="{{ user.id }}">
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+  <aside id="sidebar" class="sidebar">
+    <a class="brand" href="/" aria-label="LabFlow 首页">
+      <span class="brand-mark" aria-hidden="true">LF</span>
+      <span><strong>LabFlow</strong><small>实验室资源管理</small></span>
+    </a>
+    <nav class="primary-nav" aria-label="主导航">
+      <p class="nav-label">工作空间</p>
+      <button type="button" class="nav-item active" data-view="overview"><span class="nav-glyph">⌂</span>工作台</button>
+      <button type="button" class="nav-item" data-view="equipment"><span class="nav-glyph">◈</span>{% if user.role == 'admin' %}设备管理{% else %}设备借用{% endif %}</button>
+      <button type="button" class="nav-item" data-view="borrows"><span class="nav-glyph">⇄</span>{% if user.role == 'admin' %}借用审批{% else %}我的借用{% endif %}</button>
+      <button type="button" class="nav-item" data-view="consumables"><span class="nav-glyph">▦</span>{% if user.role == 'admin' %}耗材库存{% else %}耗材查询{% endif %}</button>
+      {% if user.role == 'admin' %}
+      <p class="nav-label">审计与流水</p>
+      <button type="button" class="nav-item" data-view="transactions"><span class="nav-glyph">↥</span>库存流水</button>
+      <button type="button" class="nav-item" data-view="logs"><span class="nav-glyph">≡</span>操作日志</button>
+      {% endif %}
+    </nav>
+    <div class="sidebar-foot">
+      <div class="sidebar-tip">
+        <strong>{% if user.role == 'admin' %}管理员提示{% else %}借用提示{% endif %}</strong>
+        <p>{% if user.role == 'admin' %}审批前系统会再次校验设备时间容量，请及时处理待审批申请。{% else %}提交申请前请确认设备可用数量与借用时间段，待审批申请可随时取消。{% endif %}</p>
+      </div>
+      <div class="profile-card">
+        <span class="avatar {% if user.role == 'admin' %}avatar-admin{% endif %}">{{ (user.full_name or user.username)[:1] }}</span>
+        <span class="profile-text"><strong>{{ user.full_name or user.username }}</strong><small>@{{ user.username }}</small></span>
+        <span class="role-chip">{% if user.role == 'admin' %}管理员{% else %}学生{% endif %}</span>
+      </div>
+      <button type="button" id="logout-btn" class="logout-btn">退出登录 <span aria-hidden="true">↗</span></button>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <button type="button" id="menu-btn" class="icon-btn menu-btn" aria-label="打开导航">☰</button>
+      <div>
+        <p class="eyebrow" id="view-eyebrow">LABFLOW / 工作台</p>
+        <h1 id="view-title">工作台</h1>
+      </div>
+      <div class="topbar-right">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>系统运行中</span>
+        <time id="today-label"></time>
+      </div>
+    </header>
+
+    <div class="view-stack">
+      <section id="view-overview" class="view active" aria-labelledby="view-title">
+        <div class="hero-card">
+          <div>
+            <p class="eyebrow eyebrow-light">OVERVIEW</p>
+            <h2>{% if user.role == 'admin' %}今天，实验室运转如何？{% else %}你好，{{ user.full_name or user.username }}。{% endif %}</h2>
+            <p class="hero-copy">{% if user.role == 'admin' %}从这里掌握设备、借用与耗材库存的实时概况。{% else %}选择一台设备提交借用申请，或在“我的借用”中查看审批进度。{% endif %}</p>
+          </div>
+          <div class="hero-actions">
+            {% if user.role == 'admin' %}
+            <button type="button" class="btn btn-light" data-goto="borrows">处理借用申请</button>
+            <button type="button" class="btn btn-ghost-light" data-goto="equipment">管理设备</button>
+            {% else %}
+            <button type="button" class="btn btn-light" data-goto="equipment">去借用设备</button>
+            <button type="button" class="btn btn-ghost-light" data-goto="borrows">查看我的记录</button>
+            {% endif %}
+          </div>
+        </div>
+        <div id="stats-grid" class="stats-grid" aria-label="统计指标">
+          <div class="loading-card">正在加载统计数据…</div>
+        </div>
+        <div class="panel recent-panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">RECENT ACTIVITY</p><h3>{% if user.role == 'admin' %}最近借用动态{% else %}我的最近申请{% endif %}</h3></div>
+            <button type="button" class="link-btn" data-goto="borrows">查看全部 →</button>
+          </div>
+          <div id="recent-borrows" class="table-wrap"><div class="empty-state">正在加载…</div></div>
+        </div>
+      </section>
+
+      <section id="view-equipment" class="view" aria-label="设备台账">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">EQUIPMENT</p>
+              <h3>{% if user.role == 'admin' %}设备台账管理{% else %}可借设备目录{% endif %}</h3>
+              <p class="panel-subtitle">{% if user.role == 'admin' %}维护设备资料与数量；有未完成借用的设备不能停用。{% else %}按名称、资产编号或分类查找设备，选择可用设备提交申请。{% endif %}</p>
+            </div>
+            {% if user.role == 'admin' %}<button type="button" class="btn btn-primary" data-action="add-equipment">＋ 新增设备</button>{% endif %}
+          </div>
+          <form id="equipment-filters" class="filter-bar" novalidate>
+            <label class="search-field"><span class="sr-only">搜索设备</span><input id="equipment-q" type="search" placeholder="搜索名称、资产编号或描述…" maxlength="100"></label>
+            <label class="select-field"><span class="sr-only">设备类别</span><select id="equipment-category"><option value="">全部类别</option></select></label>
+            <label class="check-field"><input id="equipment-available" type="checkbox"><span>仅看可借</span></label>
+            {% if user.role == 'admin' %}<label class="check-field"><input id="equipment-inactive" type="checkbox"><span>包含已停用</span></label>{% endif %}
+            <button type="submit" class="btn btn-secondary">筛选</button>
+            <button type="button" class="btn btn-text" data-action="reset-equipment">重置</button>
+          </form>
+          <div id="equipment-list" class="table-wrap"><div class="empty-state">正在加载设备…</div></div>
+        </div>
+      </section>
+
+      <section id="view-borrows" class="view" aria-label="借用记录">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">BORROW WORKFLOW</p>
+              <h3>{% if user.role == 'admin' %}借用审批与办理{% else %}我的借用申请{% endif %}</h3>
+              <p class="panel-subtitle">{% if user.role == 'admin' %}流程：待审批 → 审批通过 → 办理借出 → 归还。审批通过只预留时间段，办理借出才扣减可用数量。{% else %}申请提交后进入待审批；管理员通过后由管理员办理借出，借出后可在此归还。{% endif %}</p>
+            </div>
+            <label class="select-field compact"><span class="sr-only">按状态筛选</span>
+              <select id="borrow-status">
+                <option value="">全部状态</option><option value="pending">待审批</option><option value="approved">已通过待借出</option><option value="borrowed">借用中</option><option value="returned">已归还</option><option value="rejected">已驳回</option><option value="cancelled">已取消</option>
+              </select>
+            </label>
+          </div>
+          <div id="borrow-list" class="table-wrap"><div class="empty-state">正在加载借用记录…</div></div>
+          <div class="rule-strip">
+            <span><b>时间规则</b> 区间左闭右开，首尾相接不算冲突</span>
+            <span><b>占用规则</b> 待审批 / 已通过 / 借用中 均计入容量</span>
+            <span><b>罚金规则</b> 超期按自然日，每天 ¥5.00</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-consumables" class="view" aria-label="耗材库存">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">CONSUMABLES</p>
+              <h3>{% if user.role == 'admin' %}耗材库存管理{% else %}耗材库存查询{% endif %}</h3>
+              <p class="panel-subtitle">{% if user.role == 'admin' %}每次入库或出库都会同步记录库存流水和操作日志；库存不能为负。{% else %}查看耗材当前库存与预警阈值，低库存耗材会以醒目颜色提示。{% endif %}</p>
+            </div>
+            {% if user.role == 'admin' %}<button type="button" class="btn btn-primary" data-action="add-consumable">＋ 新增耗材</button>{% endif %}
+          </div>
+          <form id="consumable-filters" class="filter-bar" novalidate>
+            <label class="search-field"><span class="sr-only">搜索耗材</span><input id="consumable-q" type="search" placeholder="搜索耗材名称或存放位置…" maxlength="100"></label>
+            <label class="check-field"><input id="consumable-low" type="checkbox"><span>仅看低库存</span></label>
+            {% if user.role == 'admin' %}<label class="check-field"><input id="consumable-inactive" type="checkbox"><span>包含已停用</span></label>{% endif %}
+            <button type="submit" class="btn btn-secondary">筛选</button>
+            <button type="button" class="btn btn-text" data-action="reset-consumables">重置</button>
+          </form>
+          <div id="consumable-list" class="card-grid"><div class="empty-state">正在加载耗材…</div></div>
+        </div>
+      </section>
+
+      {% if user.role == 'admin' %}
+      <section id="view-transactions" class="view" aria-label="库存流水">
+        <div class="panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">INVENTORY LEDGER</p><h3>库存流水</h3><p class="panel-subtitle">记录每一次库存变化：变动前后数量、操作人和备注。</p></div>
+            <label class="select-field compact"><span class="sr-only">筛选流水类型</span><select id="transaction-type"><option value="">全部类型</option><option value="IN">入库 IN</option><option value="OUT">出库 OUT</option></select></label>
+          </div>
+          <div id="transaction-list" class="table-wrap"><div class="empty-state">正在加载库存流水…</div></div>
+        </div>
+      </section>
+      <section id="view-logs" class="view" aria-label="操作日志">
+        <div class="panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">AUDIT TRAIL</p><h3>操作日志</h3><p class="panel-subtitle">仅管理员可见；记录注册、设备维护、借用审批、库存变动等关键动作。</p></div>
+          </div>
+          <form id="log-filters" class="filter-bar" novalidate>
+            <label class="search-field"><span class="sr-only">搜索动作</span><input id="log-action" type="search" placeholder="按动作名称筛选，例如 borrow、stock…" maxlength="80"></label>
+            <button type="submit" class="btn btn-secondary">查询</button>
+            <button type="button" class="btn btn-text" data-action="reset-logs">重置</button>
+          </form>
+          <div id="log-list" class="table-wrap"><div class="empty-state">正在加载操作日志…</div></div>
+        </div>
+      </section>
+      {% endif %}
+    </div>
+  </main>
+</div>
+
+<dialog id="app-dialog" class="dialog">
+  <form id="dialog-form" class="dialog-form" novalidate>
+    <header class="dialog-head">
+      <h2 id="dialog-title">操作</h2>
+      <button type="button" class="icon-btn" id="dialog-close" aria-label="关闭弹窗">×</button>
+    </header>
+    <div id="dialog-body" class="dialog-body"></div>
+    <footer class="dialog-foot">
+      <button type="button" class="btn btn-secondary" id="dialog-cancel">取消</button>
+      <button type="submit" class="btn btn-primary" id="dialog-submit">确认</button>
+    </footer>
+  </form>
+</dialog>
+<div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', path='js/api.js') }}" defer></script>
+<script src="{{ url_for('static', path='js/app.js') }}" defer></script>
+{% endblock %}

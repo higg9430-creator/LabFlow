@@ -1,0 +1,74 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- <PROJECT_DIR>\.venv\Scripts\python.exe
+rootdir: <PROJECT_DIR>
+plugins: anyio-4.16.0
+collecting ... collected 60 items
+
+tests/test_api_integration.py::test_health_docs_and_openapi PASSED       [  1%]
+tests/test_api_integration.py::test_api_requires_login PASSED            [  3%]
+tests/test_api_integration.py::test_register_login_me_logout_and_password_hash PASSED [  5%]
+tests/test_api_integration.py::test_register_duplicate_and_validation PASSED [  6%]
+tests/test_api_integration.py::test_admin_dashboard_aggregates PASSED    [  8%]
+tests/test_api_integration.py::test_student_dashboard_is_scoped_to_self PASSED [ 10%]
+tests/test_api_integration.py::test_student_cannot_call_admin_endpoints[get-/api/logs-None] PASSED [ 11%]
+tests/test_api_integration.py::test_student_cannot_call_admin_endpoints[get-/api/inventory/transactions-None] PASSED [ 13%]
+tests/test_api_integration.py::test_student_cannot_call_admin_endpoints[post-/api/equipment-body2] PASSED [ 15%]
+tests/test_api_integration.py::test_student_cannot_call_admin_endpoints[patch-/api/equipment/1-body3] PASSED [ 16%]
+tests/test_api_integration.py::test_student_cannot_call_admin_endpoints[delete-/api/equipment/1-None] PASSED [ 18%]
+tests/test_api_integration.py::test_student_cannot_call_admin_endpoints[post-/api/consumables-body5] PASSED [ 20%]
+tests/test_api_integration.py::test_student_cannot_call_admin_endpoints[post-/api/consumables/1/in-body6] PASSED [ 21%]
+tests/test_api_integration.py::test_student_cannot_call_admin_endpoints[post-/api/borrows/1/approve-body7] PASSED [ 23%]
+tests/test_api_integration.py::test_student_cannot_call_admin_endpoints[post-/api/borrows/1/reject-body8] PASSED [ 25%]
+tests/test_api_integration.py::test_student_cannot_call_admin_endpoints[post-/api/borrows/1/checkout-None] PASSED [ 26%]
+tests/test_api_integration.py::test_equipment_crud_filters_and_permissions PASSED [ 28%]
+tests/test_api_integration.py::test_equipment_with_active_borrow_cannot_be_disabled PASSED [ 30%]
+tests/test_api_integration.py::test_full_borrow_workflow_over_http_keeps_purpose PASSED [ 31%]
+tests/test_api_integration.py::test_conflict_cancel_releases_capacity_and_reject PASSED [ 33%]
+tests/test_api_integration.py::test_borrow_validation_and_state_errors PASSED [ 35%]
+tests/test_api_integration.py::test_student_borrow_list_only_contains_own_records PASSED [ 36%]
+tests/test_api_integration.py::test_stock_flow_and_insufficient_stock_rollback PASSED [ 38%]
+tests/test_api_integration.py::test_consumable_create_update_low_stock_and_deactivate PASSED [ 40%]
+tests/test_api_integration.py::test_admin_logs_cover_key_actions_and_filter PASSED [ 41%]
+tests/test_api_integration.py::test_web_pages_use_jinja_templates_and_role_navigation PASSED [ 43%]
+tests/test_api_integration.py::test_operation_logs_are_written_for_workflow PASSED [ 45%]
+tests/test_core_borrow_workflows.py::test_create_request_success PASSED  [ 46%]
+tests/test_core_borrow_workflows.py::test_invalid_time_rejected PASSED   [ 48%]
+tests/test_core_borrow_workflows.py::test_overlap_within_capacity_allowed PASSED [ 50%]
+tests/test_core_borrow_workflows.py::test_overlap_exceeding_capacity_rejected PASSED [ 51%]
+tests/test_core_borrow_workflows.py::test_adjacent_periods_allowed PASSED [ 53%]
+tests/test_core_borrow_workflows.py::test_admin_approval_success PASSED  [ 55%]
+tests/test_core_borrow_workflows.py::test_student_cannot_approve PASSED  [ 56%]
+tests/test_core_borrow_workflows.py::test_approval_rechecks_conflict PASSED [ 58%]
+tests/test_core_borrow_workflows.py::test_double_approval_rejected PASSED [ 60%]
+tests/test_core_borrow_workflows.py::test_checkout_decreases_available PASSED [ 61%]
+tests/test_core_borrow_workflows.py::test_return_restores_quantity PASSED [ 63%]
+tests/test_core_borrow_workflows.py::test_overdue_fine_calculation PASSED [ 65%]
+tests/test_core_borrow_workflows.py::test_on_time_return_has_no_fine PASSED [ 66%]
+tests/test_core_borrow_workflows.py::test_other_student_cannot_return PASSED [ 68%]
+tests/test_core_borrow_workflows.py::test_cannot_return_twice PASSED     [ 70%]
+tests/test_core_borrow_workflows.py::test_approval_preserves_purpose_and_writes_review_note PASSED [ 71%]
+tests/test_core_borrow_workflows.py::test_admin_cannot_submit_borrow_request PASSED [ 73%]
+tests/test_core_borrow_workflows.py::test_cancel_pending_request_releases_capacity PASSED [ 75%]
+tests/test_core_borrow_workflows.py::test_only_owner_or_admin_can_cancel_and_only_pending PASSED [ 76%]
+tests/test_core_borrow_workflows.py::test_return_time_before_borrow_start_rejected PASSED [ 78%]
+tests/test_services_extended.py::test_register_student_hashes_password_and_logs PASSED [ 80%]
+tests/test_services_extended.py::test_register_rejects_duplicate_and_invalid_input PASSED [ 81%]
+tests/test_services_extended.py::test_authenticate_checks_password_and_active_state PASSED [ 83%]
+tests/test_services_extended.py::test_equipment_create_normalizes_and_logs PASSED [ 85%]
+tests/test_services_extended.py::test_equipment_filters PASSED           [ 86%]
+tests/test_services_extended.py::test_equipment_quantity_update_respects_borrowed PASSED [ 88%]
+tests/test_services_extended.py::test_equipment_update_duplicate_and_deactivate_rules PASSED [ 90%]
+tests/test_services_extended.py::test_create_consumable_with_initial_stock_creates_flow PASSED [ 91%]
+tests/test_services_extended.py::test_stock_in_out_tracks_before_after PASSED [ 93%]
+tests/test_services_extended.py::test_stock_out_insufficient_rolls_back_everything PASSED [ 95%]
+tests/test_services_extended.py::test_update_consumable_does_not_change_stock_directly PASSED [ 96%]
+tests/test_services_extended.py::test_dashboard_admin_global_and_student_own PASSED [ 98%]
+tests/test_services_extended.py::test_legacy_schema_upgrade_helper_is_idempotent_on_new_database PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  <PROJECT_DIR>\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 60 passed, 1 warning in 20.12s ========================

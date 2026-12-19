@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block body_class %}auth-page{% endblock %}
+{% block content %}
+<div class="auth-shell">
+  <section class="auth-brand" aria-label="系统介绍">
+    <div class="brand-mark brand-mark-large" aria-hidden="true">LF</div>
+    <p class="eyebrow">LABFLOW · 实验室资源管理</p>
+    <h1>让每一次借用<br>都有据可循。</h1>
+    <p class="auth-lead">设备预约、审批留痕、借出归还与耗材库存，在一个清晰的工作台里完成。</p>
+    <ul class="auth-points">
+      <li><span>01</span><div><strong>时间段容量校验</strong><small>申请与审批双重检查，避免重复占用</small></div></li>
+      <li><span>02</span><div><strong>全流程状态追踪</strong><small>待审批、已通过、借用中、已归还一目了然</small></div></li>
+      <li><span>03</span><div><strong>库存与审计日志</strong><small>耗材出入库有流水，关键操作可追溯</small></div></li>
+    </ul>
+    <p class="auth-footnote">Python 期末大作业 · A 题 实验室设备借用</p>
+  </section>
+  <main class="auth-panel">
+    <div class="auth-card">
+      {% block auth_content %}{% endblock %}
+    </div>
+    <p class="auth-copyright">LabFlow V1.0 · 本地教学演示系统</p>
+  </main>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', path='js/api.js') }}" defer></script>
+<script src="{{ url_for('static', path='js/auth.js') }}" defer></script>
+{% endblock %}
